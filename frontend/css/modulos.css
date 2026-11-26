@@ -1,0 +1,72 @@
+/* CONTENEDOR DEL MODULO */
+
+.contenedor-modulo {
+    width: 100%;
+    max-width: 750px;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+.encabezado-modulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.encabezado-modulo h1 {
+    color: #1b3374;
+    margin-bottom: 5px;
+}
+
+.encabezado-modulo p {
+    color: #555;
+    margin-top: 0;
+}
+
+.encabezado-modulo button {
+    width: auto;
+}
+
+#btnVolver {
+    width: auto;
+    margin-bottom: 20px;
+}
+
+#formPerfil {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formPerfil label {
+    color: #1b3374;
+    font-weight: 500;
+}
+
+#formPerfil input:disabled {
+    background: #eeeeee;
+    color: #777;
+}
+
+#mensajePerfil {
+    font-size: 14px;
+}
+
+@media (max-width: 550px) {
+    .contenedor-modulo {
+        padding: 22px;
+    }
+
+    .encabezado-modulo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .encabezado-modulo button {
+        width: 100%;
+    }
+}

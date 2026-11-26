@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1b3374">
+    <title>CV Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1b3374">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <main id="pantallaAcceso" class="contenedor">
+
+        <section class="bienvenida">
+            <h1>CV Digital</h1>
+            <p>Construye y organiza tu perfil profesional en un solo lugar.</p>
+        </section>
+
+        <section class="formulario">
+
+            <div id="login">
+                <h2>Iniciar sesión</h2>
+
+                <form id="formLogin">
+                    <input type="email" id="loginEmail"
+                        placeholder="Correo electrónico" required>
+
+                    <input type="password" id="loginPassword"
+                        placeholder="Contraseña" required>
+
+                    <button type="submit">Iniciar sesión</button>
+                </form>
+
+                <p>¿No tienes una cuenta?
+                    <a href="#" id="mostrarRegistro">Regístrate</a>
+                </p>
+            </div>
+
+            <div id="registro" class="oculto">
+                <h2>Crear cuenta</h2>
+
+                <form id="formRegistro">
+                    <input type="text" id="registerUsername"
+                        placeholder="Nombre de usuario" required>
+
+                    <input type="email" id="registerEmail"
+                        placeholder="Correo electrónico" required>
+
+                    <input type="tel" id="registerPhone"
+                        placeholder="Teléfono (opcional)">
+
+                    <input type="password" id="registerPassword"
+                        placeholder="Contraseña (mínimo 8 caracteres)"
+                        minlength="8" required>
+
+                    <button type="submit">Registrarme</button>
+                </form>
+
+                <p>¿Ya tienes una cuenta?
+                    <a href="#" id="mostrarLogin">Inicia sesión</a>
+                </p>
+            </div>
+
+            <p id="mensaje"></p>
+
+        </section>
+
+    </main>
+
+    <!-- PANEL PRINCIPAL -->
+<main id="panelPrincipal" class="panel-principal oculto">
+
+    <header class="panel-encabezado">
+        <div>
+            <h1>CV Digital</h1>
+            <p>Bienvenido, <span id="nombreUsuario"></span></p>
+        </div>
+
+        <button id="btnCerrarSesion">Cerrar sesión</button>
+    </header>
+
+    <section id="menuModulos">
+
+        <h2>Mi espacio</h2>
+        <p>Selecciona el apartado que deseas consultar.</p>
+
+        <div class="modulos-grid">
+
+            <button class="tarjeta-modulo" data-modulo="Perfil">
+                <h3>Perfil</h3>
+                <p>Administra tu información personal.</p>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="Formación académica">
+                <h3>Formación académica</h3>
+                <p>Registra tus estudios e instituciones.</p>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="Formación extracurricular">
+                <h3>Formación extracurricular</h3>
+                <p>Agrega cursos, congresos y constancias.</p>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="Experiencia laboral">
+                <h3>Experiencia laboral</h3>
+                <p>Registra tus empleos y actividades.</p>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="Proyectos">
+                <h3>Proyectos</h3>
+                <p>Organiza tus proyectos académicos.</p>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="Habilidades">
+                <h3>Habilidades</h3>
+                <p>Describe tus capacidades y conocimientos.</p>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="Intereses">
+                <h3>Intereses</h3>
+                <p>Selecciona tus intereses personales y profesionales.</p>
+            </button>
+
+            <button class="tarjeta-modulo" data-modulo="Mi CV">
+                <h3>Mi CV</h3>
+                <p>Consulta la información de tu currículum.</p>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- VISTA DE CADA APARTADO -->
+    <section id="vistaModulo" class="oculto">
+
+        <button id="btnVolver">← Volver al panel</button>
+
+        <h2 id="tituloModulo"></h2>
+
+        <p id="descripcionModulo">
+            Este apartado estará disponible próximamente.
+        </p>
+
+    </section>
+
+</main>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

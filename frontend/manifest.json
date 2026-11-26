@@ -1,0 +1,27 @@
+
+{
+    "name": "CV Digital",
+    "short_name": "CV Digital",
+    "description": "Aplicación para crear y administrar tu currículum vitae.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#1b3374",
+    "theme_color": "#1b3374",
+    "lang": "es-MX",
+    "icons": [
+        {
+            "src": "./assets/icons/icono.jpg",
+            "sizes": "192x192",
+            "type": "image/jpg",
+            "purpose": "any"
+        },
+        {
+            "src": "./assets/icons/icon-512.jpg",
+            "sizes": "512x512",
+            "type": "image/jpg",
+            "purpose": "any"
+        }
+    ]
+}

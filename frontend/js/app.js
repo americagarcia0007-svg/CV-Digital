@@ -1,0 +1,138 @@
+// ELEMENTOS DE LA INTERFAZ
+const pantallaAcceso = document.getElementById("pantallaAcceso");
+const panelPrincipal = document.getElementById("panelPrincipal");
+
+const login = document.getElementById("login");
+const registro = document.getElementById("registro");
+const mensaje = document.getElementById("mensaje");
+
+const nombreUsuario = document.getElementById("nombreUsuario");
+const menuModulos = document.getElementById("menuModulos");
+const vistaModulo = document.getElementById("vistaModulo");
+
+// MOSTRAR PANEL PRINCIPAL
+function mostrarPanel(usuario) {
+    pantallaAcceso.classList.add("oculto");
+    panelPrincipal.classList.remove("oculto");
+
+    nombreUsuario.textContent = usuario.username;
+}
+
+// MOSTRAR PANTALLA DE ACCESO
+function mostrarAcceso() {
+    panelPrincipal.classList.add("oculto");
+    pantallaAcceso.classList.remove("oculto");
+}
+
+// CAMBIAR ENTRE LOGIN Y REGISTRO
+document.getElementById("mostrarRegistro").addEventListener("click", (e) => {
+    e.preventDefault();
+
+    login.classList.add("oculto");
+    registro.classList.remove("oculto");
+    mensaje.textContent = "";
+});
+
+document.getElementById("mostrarLogin").addEventListener("click", (e) => {
+    e.preventDefault();
+
+    registro.classList.add("oculto");
+    login.classList.remove("oculto");
+    mensaje.textContent = "";
+});
+
+// REGISTRAR USUARIO
+document.getElementById("formRegistro").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    mensaje.textContent = "Registrando cuenta...";
+
+    try {
+        const result = await registrarUsuario(
+            document.getElementById("registerUsername").value,
+            document.getElementById("registerEmail").value,
+            document.getElementById("registerPhone").value,
+            document.getElementById("registerPassword").value
+        );
+
+        mostrarPanel(result.user);
+
+    } catch (error) {
+        mensaje.textContent = error.message;
+    }
+});
+
+// INICIAR SESION
+document.getElementById("formLogin").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    mensaje.textContent = "Iniciando sesión...";
+
+    try {
+        const result = await iniciarSesion(
+            document.getElementById("loginEmail").value,
+            document.getElementById("loginPassword").value
+        );
+
+        mostrarPanel(result.user);
+
+    } catch (error) {
+        mensaje.textContent = error.message;
+    }
+});
+
+// ENTRAR A UN MODULO
+document.querySelectorAll(".tarjeta-modulo").forEach((tarjeta) => {
+    tarjeta.addEventListener("click", () => {
+
+        const modulo = tarjeta.dataset.modulo;
+
+        if (modulo === "Perfil") {
+            window.location.href = "pages/perfil.html";
+            return;
+        }
+
+        menuModulos.classList.add("oculto");
+        vistaModulo.classList.remove("oculto");
+
+        document.getElementById("tituloModulo").textContent = modulo;
+
+        document.getElementById("contenidoModulo").innerHTML =
+            "<p>Este apartado estará disponible próximamente.</p>";
+    });
+});
+
+// VOLVER AL PANEL
+document.getElementById("btnVolver").addEventListener("click", () => {
+    vistaModulo.classList.add("oculto");
+    menuModulos.classList.remove("oculto");
+});
+
+// CERRAR SESION
+document.getElementById("btnCerrarSesion").addEventListener("click", async () => {
+    await cerrarSesion();
+
+    mostrarAcceso();
+
+    login.classList.remove("oculto");
+    registro.classList.add("oculto");
+
+    menuModulos.classList.remove("oculto");
+    vistaModulo.classList.add("oculto");
+
+    document.getElementById("formLogin").reset();
+    mensaje.textContent = "";
+});
+
+// COMPROBAR SESION AL ABRIR LA APLICACION
+async function comprobarSesion() {
+    const usuario = await obtenerUsuario();
+
+    if (usuario) {
+        mostrarPanel(usuario);
+    } else {
+        mostrarAcceso();
+    }
+}
+
+comprobarSesion();

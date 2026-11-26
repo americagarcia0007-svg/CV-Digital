@@ -1,0 +1,14 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cv-digital-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-19",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cv_digital",
+      "database_id": "54bdeb87-89de-4cf8-b387-3d1c8038a04e"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi perfil | CV Digital</title>
+
+    <link rel="manifest" href="../manifest.json">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+    <main class="contenedor-modulo">
+
+        <header class="encabezado-modulo">
+            <div>
+                <h1>Mi perfil</h1>
+                <p>Administra tu información personal.</p>
+            </div>
+
+            <button id="btnCerrarSesion">Cerrar sesión</button>
+        </header>
+
+        <button id="btnVolver">← Volver al panel</button>
+
+        <form id="formPerfil" autocomplete="off">
+
+            <label for="perfilNombre">Nombre de usuario</label>
+            <input type="text" id="perfilNombre" disabled>
+
+            <label for="perfilCorreo">Correo electrónico</label>
+            <input type="email" id="perfilCorreo" disabled>
+
+            <label for="perfilTelefono">Teléfono</label>
+            <input
+                type="tel"
+                id="perfilTelefono"
+                name="telefono-perfil"
+                placeholder="Ingresa tu teléfono"
+                autocomplete="off"
+            >
+
+            <label for="perfilCurp">CURP</label>
+            <input type="text" id="perfilCurp"
+                maxlength="18" placeholder="Ingresa tu CURP">
+
+            <button type="submit">Guardar cambios</button>
+
+            <p id="mensajePerfil"></p>
+
+        </form>
+
+    </main>
+
+    <script src="../js/database.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/perfil.js"></script>
+
+</body>
+</html>
