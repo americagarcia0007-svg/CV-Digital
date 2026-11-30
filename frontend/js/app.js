@@ -1,4 +1,5 @@
-// ELEMENTOS DE LA INTERFAZ
+
+ // ELEMENTOS DE LA INTERFAZ
 const pantallaAcceso = document.getElementById("pantallaAcceso");
 const panelPrincipal = document.getElementById("panelPrincipal");
 
@@ -7,8 +8,7 @@ const registro = document.getElementById("registro");
 const mensaje = document.getElementById("mensaje");
 
 const nombreUsuario = document.getElementById("nombreUsuario");
-const menuModulos = document.getElementById("menuModulos");
-const vistaModulo = document.getElementById("vistaModulo");
+const menuUsuario = document.getElementById("menuUsuario");
 
 // MOSTRAR PANEL PRINCIPAL
 function mostrarPanel(usuario) {
@@ -81,7 +81,15 @@ document.getElementById("formLogin").addEventListener("submit", async (e) => {
     }
 });
 
-// ENTRAR A UN MODULO
+// ABRIR Y CERRAR MENU
+document.getElementById("btnMenu").addEventListener("click", () => {
+    menuUsuario.classList.toggle("oculto");
+});
+
+// IR AL PERFIL
+document.getElementById("btnPerfil").addEventListener("click", () => {
+    window.location.href = "pages/perfil.html";
+});
 
 // ENTRAR A UN MODULO
 document.querySelectorAll(".tarjeta-modulo").forEach((tarjeta) => {
@@ -103,15 +111,13 @@ document.querySelectorAll(".tarjeta-modulo").forEach((tarjeta) => {
         if (rutas[modulo]) {
             window.location.href = rutas[modulo];
         }
-
     });
 });
 
-
 // VOLVER AL PANEL
 document.getElementById("btnVolver").addEventListener("click", () => {
-    vistaModulo.classList.add("oculto");
-    menuModulos.classList.remove("oculto");
+    document.getElementById("vistaModulo").classList.add("oculto");
+    document.getElementById("menuModulos").classList.remove("oculto");
 });
 
 // CERRAR SESION
@@ -123,8 +129,7 @@ document.getElementById("btnCerrarSesion").addEventListener("click", async () =>
     login.classList.remove("oculto");
     registro.classList.add("oculto");
 
-    menuModulos.classList.remove("oculto");
-    vistaModulo.classList.add("oculto");
+    menuUsuario.classList.add("oculto");
 
     document.getElementById("formLogin").reset();
     mensaje.textContent = "";

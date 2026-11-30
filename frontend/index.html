@@ -4,16 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1b3374">
+    <meta name="theme-color" content="#080d1c">
     <title>CV Digital</title>
-    <link rel="stylesheet" href="css/style.css">
 
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1b3374">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 
+    <!-- PANTALLA DE ACCESO -->
     <main id="pantallaAcceso" class="contenedor">
 
         <section class="bienvenida">
@@ -69,99 +68,130 @@
             <p id="mensaje"></p>
 
         </section>
+    </main>
+
+
+    <!-- PANEL PRINCIPAL -->
+    <main id="panelPrincipal" class="panel-principal oculto">
+
+        <header class="panel-encabezado">
+
+            <div class="usuario">
+                <img id="fotoUsuario" src="assets/icons/icon-192.png"
+                    alt="Foto de perfil">
+
+                <div>
+                    <span id="nombreUsuario">Usuario</span>
+                    <p>Bienvenido a tu espacio</p>
+                </div>
+            </div>
+
+            <button id="btnMenu" class="btn-menu" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="menuUsuario" class="menu-usuario oculto">
+                <button id="btnPerfil">Mi perfil</button>
+                <button id="btnCerrarSesion">Cerrar sesión</button>
+            </nav>
+
+        </header>
+
+
+        <section id="menuModulos">
+
+            <div class="presentacion">
+                <h1>Mi espacio</h1>
+                <p>Organiza tu información profesional.</p>
+            </div>
+
+            <!-- ACCESOS DESTACADOS -->
+            <div class="modulos-destacados">
+
+                <button class="tarjeta-modulo destacado"
+                    data-modulo="Perfil">
+                    <span>01</span>
+                    <strong>Mi perfil</strong>
+                </button>
+
+                <button class="tarjeta-modulo destacado"
+                    data-modulo="Mi CV">
+                    <span>02</span>
+                    <strong>Mi currículum</strong>
+                </button>
+
+            </div>
+
+
+            <!-- RESTO DE MODULOS -->
+            <div class="modulos-grid">
+
+                <button class="tarjeta-modulo" data-modulo="Formación académica">
+                    <span>03</span>
+                    <strong>Formación académica</strong>
+                </button>
+
+                <button class="tarjeta-modulo" data-modulo="Formación extracurricular">
+                    <span>04</span>
+                    <strong>Formación extracurricular</strong>
+                </button>
+
+                <button class="tarjeta-modulo" data-modulo="Experiencia laboral">
+                    <span>05</span>
+                    <strong>Experiencia laboral</strong>
+                </button>
+
+                <button class="tarjeta-modulo" data-modulo="Proyectos">
+                    <span>06</span>
+                    <strong>Proyectos</strong>
+                </button>
+
+                <button class="tarjeta-modulo" data-modulo="Habilidades">
+                    <span>07</span>
+                    <strong>Habilidades</strong>
+                </button>
+
+                <button class="tarjeta-modulo" data-modulo="Intereses">
+                    <span>08</span>
+                    <strong>Intereses</strong>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISTA DE CADA APARTADO -->
+        <section id="vistaModulo" class="oculto">
+
+            <button id="btnVolver">← Volver al panel</button>
+
+            <h2 id="tituloModulo"></h2>
+
+            <p id="descripcionModulo">
+                Este apartado estará disponible próximamente.
+            </p>
+
+        </section>
 
     </main>
 
-    <!-- PANEL PRINCIPAL -->
-<main id="panelPrincipal" class="panel-principal oculto">
-
-    <header class="panel-encabezado">
-        <div>
-            <h1>CV Digital</h1>
-            <p>Bienvenido, <span id="nombreUsuario"></span></p>
-        </div>
-
-        <button id="btnCerrarSesion">Cerrar sesión</button>
-    </header>
-
-    <section id="menuModulos">
-
-        <h2>Mi espacio</h2>
-        <p>Selecciona el apartado que deseas consultar.</p>
-
-        <div class="modulos-grid">
-
-            <button class="tarjeta-modulo" data-modulo="Perfil">
-                <h3>Perfil</h3>
-                <p>Administra tu información personal.</p>
-            </button>
-
-            <button class="tarjeta-modulo" data-modulo="Formación académica">
-                <h3>Formación académica</h3>
-                <p>Registra tus estudios e instituciones.</p>
-            </button>
-
-            <button class="tarjeta-modulo" data-modulo="Formación extracurricular">
-                <h3>Formación extracurricular</h3>
-                <p>Agrega cursos, congresos y constancias.</p>
-            </button>
-
-            <button class="tarjeta-modulo" data-modulo="Experiencia laboral">
-                <h3>Experiencia laboral</h3>
-                <p>Registra tus empleos y actividades.</p>
-            </button>
-
-            <button class="tarjeta-modulo" data-modulo="Proyectos">
-                <h3>Proyectos</h3>
-                <p>Organiza tus proyectos académicos.</p>
-            </button>
-
-            <button class="tarjeta-modulo" data-modulo="Habilidades">
-                <h3>Habilidades</h3>
-                <p>Describe tus capacidades y conocimientos.</p>
-            </button>
-
-            <button class="tarjeta-modulo" data-modulo="Intereses">
-                <h3>Intereses</h3>
-                <p>Selecciona tus intereses personales y profesionales.</p>
-            </button>
-
-            <button class="tarjeta-modulo" data-modulo="Mi CV">
-                <h3>Mi CV</h3>
-                <p>Consulta la información de tu currículum.</p>
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- VISTA DE CADA APARTADO -->
-    <section id="vistaModulo" class="oculto">
-
-        <button id="btnVolver">← Volver al panel</button>
-
-        <h2 id="tituloModulo"></h2>
-
-        <p id="descripcionModulo">
-            Este apartado estará disponible próximamente.
-        </p>
-
-    </section>
-
-</main>
 
     <script src="js/database.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
 
     <script>
-    if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-            navigator.serviceWorker.register("./service-worker.js")
-                .then(() => console.log("Service Worker registrado"))
-                .catch(error => console.error("Error:", error));
-        });
-    }
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(() => console.log("Service Worker registrado"))
+                    .catch(error => console.error("Error:", error));
+            });
+        }
     </script>
+
 </body>
 </html>
