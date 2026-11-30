@@ -100,7 +100,7 @@ export default {
     async fetch(request, env) {
         const corsHeaders = {
             "Access-Control-Allow-Origin": "*",
-            "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+            "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",            
             "Access-Control-Allow-Headers": "Content-Type, Authorization"
         };
 
@@ -368,7 +368,339 @@ if (path === "/api/profile" && request.method === "POST") {
 
 
 
-            // CERRAR SESION
+// FORMACION ACADEMICA
+const academicMatch = path.match(/^\/api\/academic\/([^/]+)$/);
+
+if (
+    (path === "/api/academic" || academicMatch) &&
+    ["GET", "POST", "PUT", "DELETE"].includes(request.method)
+) {
+    // VALIDAR SESION
+    const token = getToken(request);
+
+    if (!token) {
+        return response({
+            error: "No has iniciado sesión"
+        }, 401, corsHeaders);
+    }
+
+    const tokenHash = await sha256(token);
+
+    const session = await env.DB.prepare(
+        "SELECT user_id, expires_at FROM sessions WHERE token_hash = ?"
+    ).bind(tokenHash).first();
+
+    if (!session || session.expires_at <= Math.floor(Date.now() / 1000)) {
+        if (session) {
+            await env.DB.prepare(
+                "DELETE FROM sessions WHERE token_hash = ?"
+            ).bind(tokenHash).run();
+        }
+
+        return response({
+            error: "La sesión no es válida o ha expirado"
+        }, 401, corsHeaders);
+    }
+
+    const userId = session.user_id;
+
+    // CONSULTAR FORMACIONES
+    if (path === "/api/academic" && request.method === "GET") {
+        const records = await env.DB.prepare(
+            `SELECT id, level, institution, start_date, end_date, description
+             FROM academic_records
+             WHERE user_id = ?
+             ORDER BY start_date DESC`
+        ).bind(userId).all();
+
+        return response({
+            records: records.results
+        }, 200, corsHeaders);
+    }
+
+    // REGISTRAR FORMACION
+    if (path === "/api/academic" && request.method === "POST") {
+        const data = await request.json();
+
+        const level = String(data.level || "").trim();
+        const institution = String(data.institution || "").trim();
+        const startDate = String(data.start_date || "").trim();
+        const endDate = String(data.end_date || "").trim();
+        const description = String(data.description || "").trim();
+
+        if (!level || !institution) {
+            return response({
+                error: "El nivel educativo y la institución son obligatorios"
+            }, 400, corsHeaders);
+        }
+
+        const id = crypto.randomUUID();
+
+        await env.DB.prepare(
+            `INSERT INTO academic_records
+            (id, user_id, level, institution, start_date, end_date, description)
+            VALUES (?, ?, ?, ?, ?, ?, ?)`
+        ).bind(
+            id,
+            userId,
+            level,
+            institution,
+            startDate || null,
+            endDate || null,
+            description || null
+        ).run();
+
+        return response({
+            message: "Formación registrada correctamente",
+            id
+        }, 201, corsHeaders);
+    }
+
+    const academicId = academicMatch ? academicMatch[1] : null;
+
+    // EDITAR FORMACION
+    if (academicId && request.method === "PUT") {
+        const data = await request.json();
+
+        const level = String(data.level || "").trim();
+        const institution = String(data.institution || "").trim();
+        const startDate = String(data.start_date || "").trim();
+        const endDate = String(data.end_date || "").trim();
+        const description = String(data.description || "").trim();
+
+        if (!level || !institution) {
+            return response({
+                error: "El nivel educativo y la institución son obligatorios"
+            }, 400, corsHeaders);
+        }
+
+        const existing = await env.DB.prepare(
+            "SELECT id FROM academic_records WHERE id = ? AND user_id = ?"
+        ).bind(academicId, userId).first();
+
+        if (!existing) {
+            return response({
+                error: "No se encontró el registro"
+            }, 404, corsHeaders);
+        }
+
+        await env.DB.prepare(
+            `UPDATE academic_records
+             SET level = ?, institution = ?, start_date = ?,
+                 end_date = ?, description = ?
+             WHERE id = ? AND user_id = ?`
+        ).bind(
+            level,
+            institution,
+            startDate || null,
+            endDate || null,
+            description || null,
+            academicId,
+            userId
+        ).run();
+
+        return response({
+            message: "Formación actualizada correctamente"
+        }, 200, corsHeaders);
+    }
+
+    // ELIMINAR FORMACION
+    if (academicId && request.method === "DELETE") {
+        const result = await env.DB.prepare(
+            "DELETE FROM academic_records WHERE id = ? AND user_id = ?"
+        ).bind(academicId, userId).run();
+
+        if (result.meta.changes === 0) {
+            return response({
+                error: "No se encontró el registro"
+            }, 404, corsHeaders);
+        }
+
+        return response({
+            message: "Formación eliminada correctamente"
+        }, 200, corsHeaders);
+    }
+}
+
+
+
+// FORMACION EXTRACURRICULAR, EXPERIENCIA, PROYECTOS, HABILIDADES E INTERESES
+
+const moduleConfigs = {
+    extracurricular: {
+        table: "extracurricular",
+        fields: ["type", "title", "institution", "date", "description"],
+        required: ["title"],
+        order: "date"
+    },
+    experience: {
+        table: "work_experience",
+        fields: ["company", "position", "start_date", "end_date", "description"],
+        required: ["company", "position"],
+        order: "start_date"
+    },
+    projects: {
+        table: "projects",
+        fields: ["title", "subject", "date", "description"],
+        required: ["title"],
+        order: "date"
+    },
+    skills: {
+        table: "skills",
+        fields: ["name", "description", "category"],
+        required: ["name"],
+        order: "name"
+    },
+    interests: {
+        table: "interests",
+        fields: ["name", "category"],
+        required: ["name"],
+        order: "name"
+    }
+};
+
+const moduleMatch = path.match(/^\/api\/(extracurricular|experience|projects|skills|interests)(?:\/([^/]+))?$/);
+
+if (
+    moduleMatch &&
+    ["GET", "POST", "PUT", "DELETE"].includes(request.method)
+) {
+    const moduleName = moduleMatch[1];
+    const recordId = moduleMatch[2];
+    const config = moduleConfigs[moduleName];
+
+    // VALIDAR SESION
+    const token = getToken(request);
+
+    if (!token) {
+        return response({
+            error: "No has iniciado sesión"
+        }, 401, corsHeaders);
+    }
+
+    const tokenHash = await sha256(token);
+
+    const session = await env.DB.prepare(
+        "SELECT user_id, expires_at FROM sessions WHERE token_hash = ?"
+    ).bind(tokenHash).first();
+
+    if (!session || session.expires_at <= Math.floor(Date.now() / 1000)) {
+        if (session) {
+            await env.DB.prepare(
+                "DELETE FROM sessions WHERE token_hash = ?"
+            ).bind(tokenHash).run();
+        }
+
+        return response({
+            error: "La sesión no es válida o ha expirado"
+        }, 401, corsHeaders);
+    }
+
+    const userId = session.user_id;
+    const table = config.table;
+    const fields = config.fields;
+
+    // CONSULTAR REGISTROS
+    if (request.method === "GET" && !recordId) {
+        const records = await env.DB.prepare(
+            `SELECT id, ${fields.join(", ")}
+             FROM ${table}
+             WHERE user_id = ?
+             ORDER BY ${config.order} DESC`
+        ).bind(userId).all();
+
+        return response({
+            records: records.results
+        }, 200, corsHeaders);
+    }
+
+    // REGISTRAR REGISTRO
+    if (request.method === "POST" && !recordId) {
+        const data = await request.json();
+
+        for (const field of config.required) {
+            if (!String(data[field] || "").trim()) {
+                return response({
+                    error: "Completa los campos obligatorios"
+                }, 400, corsHeaders);
+            }
+        }
+
+        const id = crypto.randomUUID();
+
+        const values = fields.map(field => {
+            const value = String(data[field] || "").trim();
+            return value || null;
+        });
+
+        await env.DB.prepare(
+            `INSERT INTO ${table}
+             (id, user_id, ${fields.join(", ")})
+             VALUES (?, ?, ${fields.map(() => "?").join(", ")})`
+        ).bind(id, userId, ...values).run();
+
+        return response({
+            message: "Registro guardado correctamente",
+            id
+        }, 201, corsHeaders);
+    }
+
+    // EDITAR REGISTRO
+    if (request.method === "PUT" && recordId) {
+        const data = await request.json();
+
+        for (const field of config.required) {
+            if (!String(data[field] || "").trim()) {
+                return response({
+                    error: "Completa los campos obligatorios"
+                }, 400, corsHeaders);
+            }
+        }
+
+        const values = fields.map(field => {
+            const value = String(data[field] || "").trim();
+            return value || null;
+        });
+
+        const result = await env.DB.prepare(
+            `UPDATE ${table}
+             SET ${fields.map(field => `${field} = ?`).join(", ")}
+             WHERE id = ? AND user_id = ?`
+        ).bind(...values, recordId, userId).run();
+
+        if (result.meta.changes === 0) {
+            return response({
+                error: "No se encontró el registro"
+            }, 404, corsHeaders);
+        }
+
+        return response({
+            message: "Registro actualizado correctamente"
+        }, 200, corsHeaders);
+    }
+
+    // ELIMINAR REGISTRO
+    if (request.method === "DELETE" && recordId) {
+        const result = await env.DB.prepare(
+            `DELETE FROM ${table}
+             WHERE id = ? AND user_id = ?`
+        ).bind(recordId, userId).run();
+
+        if (result.meta.changes === 0) {
+            return response({
+                error: "No se encontró el registro"
+            }, 404, corsHeaders);
+        }
+
+        return response({
+            message: "Registro eliminado correctamente"
+        }, 200, corsHeaders);
+    }
+}
+
+
+
+// CERRAR SESION
 if (path === "/api/logout" && request.method === "POST") {
     const token = getToken(request);
 

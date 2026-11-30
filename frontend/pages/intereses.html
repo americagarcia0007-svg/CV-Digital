@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intereses | CV Digital</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+    <main class="contenedor-modulo">
+
+        <header class="encabezado-modulo">
+            <div>
+                <h1>Mis intereses</h1>
+                <p>Registra tus áreas de interés y actividades.</p>
+            </div>
+
+            <button id="btnCerrarSesion">Cerrar sesión</button>
+        </header>
+
+        <button id="btnVolver">← Volver al panel</button>
+
+        <section>
+            <h2>Agregar interés</h2>
+
+            <form id="formIntereses">
+
+                <label for="categoria">Categoría</label>
+                <select id="categoria" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="Profesional">Profesional</option>
+                    <option value="Académica">Académica</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Tecnológica">Tecnológica</option>
+                    <option value="Artística">Artística</option>
+                    <option value="Deportiva">Deportiva</option>
+                    <option value="Otra">Otra</option>
+                </select>
+
+                <label for="interes">Interés</label>
+                <select id="interes">
+                    <option value="">Selecciona un interés</option>
+                </select>
+
+                <label for="interesPersonalizado">Otro interés</label>
+                <input
+                    type="text"
+                    id="interesPersonalizado"
+                    placeholder="Escribe un interés diferente (opcional)"
+                >
+
+                <button type="submit" id="btnGuardar">
+                    Guardar interés
+                </button>
+
+                <p id="mensajeIntereses"></p>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Mis intereses registrados</h2>
+
+            <div id="listaIntereses">
+                <p>Cargando intereses...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/database.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/intereses.js"></script>
+
+</body>
+</html>

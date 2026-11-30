@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formación académica | CV Digital</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+    <main class="contenedor-modulo">
+
+        <header class="encabezado-modulo">
+            <div>
+                <h1>Formación académica</h1>
+                <p>Registra tus estudios e instituciones educativas.</p>
+            </div>
+
+            <button id="btnCerrarSesion">Cerrar sesión</button>
+        </header>
+
+        <button id="btnVolver">← Volver al panel</button>
+
+        <section>
+            <h2>Agregar formación</h2>
+
+            <form id="formFormacion">
+
+                <label for="nivel">Nivel educativo</label>
+                <select id="nivel" required>
+                    <option value="">Selecciona un nivel</option>
+                    <option value="Primaria">Primaria</option>
+                    <option value="Secundaria">Secundaria</option>
+                    <option value="Preparatoria">Preparatoria</option>
+                    <option value="Universidad">Universidad</option>
+                    <option value="Posgrado">Posgrado</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <label for="institucion">Institución educativa</label>
+                <input type="text" id="institucion" required
+                    placeholder="Nombre de la escuela">
+
+                <label for="fechaInicio">Fecha de inicio</label>
+                <input type="date" id="fechaInicio">
+
+                <label for="fechaFin">Fecha de finalización</label>
+                <input type="date" id="fechaFin">
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion"
+                    placeholder="Información adicional (opcional)"></textarea>
+
+                <button type="submit" id="btnGuardar">Guardar formación</button>
+
+                <p id="mensajeFormacion"></p>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Mis estudios</h2>
+            <div id="listaFormacion">
+                <p>Cargando registros...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/database.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/formacion.js"></script>
+
+</body>
+</html>

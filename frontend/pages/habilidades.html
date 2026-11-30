@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habilidades | CV Digital</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+    <main class="contenedor-modulo">
+
+        <header class="encabezado-modulo">
+            <div>
+                <h1>Mis habilidades</h1>
+                <p>Registra tus capacidades y conocimientos.</p>
+            </div>
+
+            <button id="btnCerrarSesion">Cerrar sesión</button>
+        </header>
+
+        <button id="btnVolver">← Volver al panel</button>
+
+        <section>
+            <h2>Agregar habilidad</h2>
+
+            <form id="formHabilidades">
+
+                <label for="categoria">Categoría</label>
+                <select id="categoria" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="Técnica">Habilidad técnica</option>
+                    <option value="Personal">Habilidad personal</option>
+                </select>
+
+                <label for="habilidad">Habilidad</label>
+                <select id="habilidad" required>
+                    <option value="">Primero selecciona una categoría</option>
+                </select>
+
+                <label for="habilidadPersonalizada">Otra habilidad</label>
+                <input type="text" id="habilidadPersonalizada"
+                    placeholder="Escribe una habilidad diferente (opcional)">
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion"
+                    placeholder="Describe cómo has desarrollado o aplicado esta habilidad"></textarea>
+
+                <button type="submit" id="btnGuardar">
+                    Guardar habilidad
+                </button>
+
+                <p id="mensajeHabilidades"></p>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Mis habilidades registradas</h2>
+
+            <div id="listaHabilidades">
+                <p>Cargando habilidades...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/database.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/habilidades.js"></script>
+
+</body>
+</html>

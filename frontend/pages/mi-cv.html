@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi CV | CV Digital</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+    <main class="contenedor-modulo">
+
+        <header class="encabezado-modulo">
+            <div>
+                <h1>Mi currículum</h1>
+                <p>Consulta la información de tu perfil profesional.</p>
+            </div>
+
+            <button id="btnCerrarSesion">Cerrar sesión</button>
+        </header>
+
+        <div class="acciones-cv">
+            <button id="btnVolver">← Volver al panel</button>
+            <button id="btnImprimir">Descargar / Imprimir PDF</button>
+        </div>
+
+        <section id="contenidoCV">
+
+            <header class="cv-encabezado">
+                <div>
+                    <h1 id="cvNombre">Cargando nombre...</h1>
+                    <p id="cvCorreo"></p>
+                    <p id="cvTelefono"></p>
+                </div>
+            </header>
+
+            <section class="cv-seccion">
+                <h2>Perfil</h2>
+                <div id="cvPerfil">
+                    <p>No hay información disponible.</p>
+                </div>
+            </section>
+
+            <section class="cv-seccion">
+                <h2>Formación académica</h2>
+                <div id="cvFormacion"></div>
+            </section>
+
+            <section class="cv-seccion">
+                <h2>Formación extracurricular</h2>
+                <div id="cvExtracurricular"></div>
+            </section>
+
+            <section class="cv-seccion">
+                <h2>Experiencia laboral</h2>
+                <div id="cvExperiencia"></div>
+            </section>
+
+            <section class="cv-seccion">
+                <h2>Proyectos</h2>
+                <div id="cvProyectos"></div>
+            </section>
+
+            <section class="cv-seccion">
+                <h2>Habilidades</h2>
+                <div id="cvHabilidades"></div>
+            </section>
+
+            <section class="cv-seccion">
+                <h2>Intereses</h2>
+                <div id="cvIntereses"></div>
+            </section>
+
+        </section>
+
+        <p id="mensajeCV"></p>
+
+    </main>
+
+    <script src="../js/database.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/mi-cv.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Dependencias de Node.js
+node_modules/
+
+# Archivos temporales de Cloudflare
+.wrangler/
+backend/.wrangler/
+
+# Archivos privados
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Archivos generados
+dist/
+build/
+
+# Sistema operativo
+.DS_Store
+Thumbs.dbaqax

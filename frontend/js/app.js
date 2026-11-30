@@ -82,25 +82,31 @@ document.getElementById("formLogin").addEventListener("submit", async (e) => {
 });
 
 // ENTRAR A UN MODULO
+
+// ENTRAR A UN MODULO
 document.querySelectorAll(".tarjeta-modulo").forEach((tarjeta) => {
     tarjeta.addEventListener("click", () => {
 
         const modulo = tarjeta.dataset.modulo;
 
-        if (modulo === "Perfil") {
-            window.location.href = "pages/perfil.html";
-            return;
+        const rutas = {
+            "Perfil": "pages/perfil.html",
+            "Formación académica": "pages/formacion.html",
+            "Formación extracurricular": "pages/extracurricular.html",
+            "Experiencia laboral": "pages/experiencia.html",
+            "Proyectos": "pages/proyectos.html",
+            "Habilidades": "pages/habilidades.html",
+            "Intereses": "pages/intereses.html",
+            "Mi CV": "pages/mi-cv.html"
+        };
+
+        if (rutas[modulo]) {
+            window.location.href = rutas[modulo];
         }
 
-        menuModulos.classList.add("oculto");
-        vistaModulo.classList.remove("oculto");
-
-        document.getElementById("tituloModulo").textContent = modulo;
-
-        document.getElementById("contenidoModulo").innerHTML =
-            "<p>Este apartado estará disponible próximamente.</p>";
     });
 });
+
 
 // VOLVER AL PANEL
 document.getElementById("btnVolver").addEventListener("click", () => {

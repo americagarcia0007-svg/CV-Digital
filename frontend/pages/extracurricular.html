@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formación extracurricular | CV Digital</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modulos.css">
+</head>
+<body>
+
+    <main class="contenedor-modulo">
+
+        <header class="encabezado-modulo">
+            <div>
+                <h1>Formación extracurricular</h1>
+                <p>Registra tus cursos, capacitaciones y actividades complementarias.</p>
+            </div>
+
+            <button id="btnCerrarSesion">Cerrar sesión</button>
+        </header>
+
+        <button id="btnVolver">← Volver al panel</button>
+
+        <section>
+            <h2>Agregar actividad</h2>
+
+            <form id="formExtracurricular">
+
+                <label for="tipoActividad">Tipo de actividad</label>
+                <select id="tipoActividad" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Curso">Curso</option>
+                    <option value="Congreso">Congreso</option>
+                    <option value="Conferencia">Conferencia</option>
+                    <option value="Capacitación">Capacitación</option>
+                    <option value="Taller">Taller</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <label for="tituloActividad">Nombre de la actividad</label>
+                <input type="text" id="tituloActividad" required
+                    placeholder="Nombre del curso o actividad">
+
+                <label for="institucion">Institución organizadora</label>
+                <input type="text" id="institucion"
+                    placeholder="Nombre de la institución">
+
+                <label for="fechaActividad">Fecha</label>
+                <input type="date" id="fechaActividad">
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion"
+                    placeholder="Describe brevemente la actividad"></textarea>
+
+                <button type="submit" id="btnGuardar">
+                    Guardar actividad
+                </button>
+
+                <p id="mensajeExtracurricular"></p>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Mis actividades</h2>
+
+            <div id="listaExtracurricular">
+                <p>Cargando actividades...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/database.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/extracurricular.js"></script>
+
+</body>
+</html>
