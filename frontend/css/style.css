@@ -374,3 +374,70 @@ input:focus {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+
+/* ESTILOS GENERALES DE BOTONES */
+
+button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #1b3374;
+    color: white;
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #327ca7;
+}
+
+/* FORMULARIOS DE LOS MODULOS */
+
+.contenedor-modulo label {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: -8px;
+}
+
+.contenedor-modulo h2 {
+    color: white;
+    font-size: 20px;
+}
+
+.contenedor-modulo input,
+.contenedor-modulo select,
+.contenedor-modulo textarea {
+    color: #17213a;
+    font-size: 14px;
+}
+
+/* BOTONES DEL ENCABEZADO */
+
+.encabezado-modulo button {
+    width: auto;
+    background: #1b3374;
+    color: white;
+}
+
+/* BOTONES DE ACCIONES */
+
+#btnGuardar {
+    background: #1b3374;
+    color: white;
+}
+
+#btnGuardar:hover {
+    background: #327ca7;
+}
+
+/* MENSAJES DE LOS FORMULARIOS */
+
+.contenedor-modulo form p {
+    color: #e1e7f5;
+}
